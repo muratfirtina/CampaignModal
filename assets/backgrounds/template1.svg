@@ -1,0 +1,42 @@
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B35;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FF8C42;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFA552;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="glow1">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#FF6B35;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Arka plan gradient -->
+  <rect width="1920" height="1080" fill="url(#grad1)"/>
+  
+  <!-- Işık efektleri -->
+  <circle cx="300" cy="200" r="400" fill="url(#glow1)" opacity="0.3"/>
+  <circle cx="1620" cy="880" r="500" fill="url(#glow1)" opacity="0.4"/>
+  
+  <!-- Dekoratif yıldızlar -->
+  <g opacity="0.8">
+    <polygon points="200,150 220,200 270,210 230,245 240,295 200,270 160,295 170,245 130,210 180,200" fill="#FFD700"/>
+    <polygon points="1700,100 1715,135 1750,142 1725,167 1732,202 1700,185 1668,202 1675,167 1650,142 1685,135" fill="#FFD700"/>
+    <polygon points="960,50 975,85 1010,92 985,117 992,152 960,135 928,152 935,117 910,92 945,85" fill="#FFD700"/>
+  </g>
+  
+  <!-- Dinamik dalgalar -->
+  <path d="M 0,700 Q 480,650 960,700 T 1920,700 L 1920,1080 L 0,1080 Z" fill="#FF5722" opacity="0.2"/>
+  <path d="M 0,800 Q 480,750 960,800 T 1920,800 L 1920,1080 L 0,1080 Z" fill="#E64A19" opacity="0.3"/>
+  
+  <!-- Parıltılar -->
+  <circle cx="500" cy="300" r="8" fill="#FFF" opacity="0.8">
+    <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1400" cy="250" r="6" fill="#FFF" opacity="0.7">
+    <animate attributeName="opacity" values="0.7;0.2;0.7" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="800" cy="150" r="10" fill="#FFF" opacity="0.9">
+    <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+</svg>

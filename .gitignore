@@ -1,0 +1,79 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Icon files
+Icon\r
+
+# Files that might appear in the root of a volume
+ehthumbs.db
+Thumbs.db
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency directories
+node_modules/
+vendor/
+
+# Build outputs
+/dist/
+build/
+lib/
+public/
+
+# Composer PHAR
+composer.phar
+
+# Environment files (may contain secrets)
+.env
+.env.*
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*~
+
+# PHPStorm
+/.idea/
+*.iml
+
+# macOS Finder attributes
+.AppleDB
+.AppleDesktop
+
+# WordPress specific
+wp-config.php
+wp-content/debug.log
+
+# Plugin build artifacts and packaged zips
+*.zip
+*.tar.gz
+*.phar
+
+# Exclude assets that are user-editable in repo? keep if you have them tracked
+# assets/backgrounds/*
+
+# Ignore node/npm local env
+npm-debug.log
+package-lock.json
+yarn.lock
+
+# Ignore compiled JS/CSS if you compile locally
+assets/*.min.js
+assets/*.min.css
+
+# Allowlist common project files (uncomment to ensure these are tracked)
+#!readme.md
+#!README.md

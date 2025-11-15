@@ -1,0 +1,58 @@
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#C0392B;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#E74C3C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#EC7063;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="glow2">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#C0392B;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Arka plan gradient -->
+  <rect width="1920" height="1080" fill="url(#grad2)"/>
+  
+  <!-- Işık patlaması -->
+  <circle cx="960" cy="540" r="600" fill="url(#glow2)" opacity="0.4"/>
+  
+  <!-- Işıltılı çizgiler -->
+  <g opacity="0.3" stroke="#FFD700" stroke-width="3" fill="none">
+    <line x1="0" y1="200" x2="1920" y2="150">
+      <animate attributeName="opacity" values="0.3;0.7;0.3" dur="3s" repeatCount="indefinite"/>
+    </line>
+    <line x1="0" y1="400" x2="1920" y2="450">
+      <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2.5s" repeatCount="indefinite"/>
+    </line>
+    <line x1="0" y1="700" x2="1920" y2="650">
+      <animate attributeName="opacity" values="0.3;0.6;0.3" dur="3.5s" repeatCount="indefinite"/>
+    </line>
+  </g>
+  
+  <!-- Dekoratif kutular -->
+  <g opacity="0.15">
+    <rect x="100" y="100" width="200" height="200" fill="#FFF" transform="rotate(15 200 200)"/>
+    <rect x="1600" y="700" width="150" height="150" fill="#FFF" transform="rotate(-20 1675 775)"/>
+    <rect x="800" y="800" width="180" height="180" fill="#FFF" transform="rotate(25 890 890)"/>
+  </g>
+  
+  <!-- Parıldayan noktalar -->
+  <g fill="#FFF">
+    <circle cx="300" cy="300" r="12" opacity="0.9">
+      <animate attributeName="opacity" values="0.9;0.3;0.9" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="12;15;12" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1500" cy="200" r="10" opacity="0.8">
+      <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="10;13;10" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1200" cy="850" r="14" opacity="0.7">
+      <animate attributeName="opacity" values="0.7;0.3;0.7" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="14;17;14" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Alt dalga -->
+  <path d="M 0,850 Q 480,800 960,850 T 1920,850 L 1920,1080 L 0,1080 Z" fill="#922B21" opacity="0.3"/>
+</svg>
