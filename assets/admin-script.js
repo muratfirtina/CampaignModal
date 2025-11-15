@@ -115,30 +115,117 @@ jQuery(document).ready(function($) {
     });
 
     // ====================================
+    // BADGE MANAGEMENT
+    // ====================================
+
+    var badgeIndex = $('#badge-designs-container .badge-design-item').length;
+
+    // Add new badge design
+    $('#add-badge-design').click(function() {
+        var newBadge = `
+            <div class="badge-design-item" data-index="${badgeIndex}">
+                <div class="badge-preview badge-style-pink">
+                    NEW BADGE
+                </div>
+                <div class="badge-controls">
+                    <input type="text"
+                           name="badge_designs[${badgeIndex}][text]"
+                           value="NEW BADGE"
+                           placeholder="Badge text"
+                           class="badge-text-input">
+                    <select name="badge_designs[${badgeIndex}][style]" class="badge-style-select">
+                        <option value="pink" selected>Pink Gradient</option>
+                        <option value="blue">Blue Gradient</option>
+                        <option value="red">Red Gradient</option>
+                        <option value="green">Green Gradient</option>
+                        <option value="purple">Purple Gradient</option>
+                        <option value="gold">Gold Gradient</option>
+                        <option value="orange">Orange Gradient</option>
+                    </select>
+                    <button type="button" class="button remove-badge">
+                        <span class="dashicons dashicons-trash"></span>
+                    </button>
+                </div>
+            </div>
+        `;
+        $('#badge-designs-container').append(newBadge);
+        badgeIndex++;
+        updateProductBadgeOptions();
+    });
+
+    // Remove badge design
+    $(document).on('click', '.remove-badge', function() {
+        if (confirm('Are you sure you want to remove this badge?')) {
+            $(this).closest('.badge-design-item').remove();
+            updateProductBadgeOptions();
+        }
+    });
+
+    // Update badge preview when text changes
+    $(document).on('input', '.badge-text-input', function() {
+        var text = $(this).val() || 'BADGE';
+        $(this).closest('.badge-design-item').find('.badge-preview').text(text);
+        updateProductBadgeOptions();
+    });
+
+    // Update badge preview when style changes
+    $(document).on('change', '.badge-style-select', function() {
+        var style = $(this).val();
+        var preview = $(this).closest('.badge-design-item').find('.badge-preview');
+        preview.removeClass().addClass('badge-preview badge-style-' + style);
+        updateProductBadgeOptions();
+    });
+
+    // Update product badge options dropdown
+    function updateProductBadgeOptions() {
+        var options = '<option value="">No Badge</option>';
+        $('.badge-design-item').each(function(index) {
+            var text = $(this).find('.badge-text-input').val();
+            var style = $(this).find('.badge-style-select').val();
+            options += `<option value="${index}">${text} (${style.charAt(0).toUpperCase() + style.slice(1)})</option>`;
+        });
+        $('.product-badge-select').html(options);
+    }
+
+    // ====================================
     // ÜRÜN SEÇİMİ
     // ====================================
-    
+
     $('.urun-item').click(function(e) {
-        if ($(e.target).is('input[type="checkbox"]')) return;
-        
-        var checkbox = $(this).find('input[type="checkbox"]');
+        if ($(e.target).is('input[type="checkbox"], select, option')) return;
+
+        var checkbox = $(this).find('.urun-checkbox');
         checkbox.prop('checked', !checkbox.prop('checked')).trigger('change');
     });
-    
-    $('.urun-item input[type="checkbox"]').change(function() {
+
+    $(document).on('change', '.urun-checkbox', function() {
+        var $item = $(this).closest('.urun-item');
+        var $badgeSelector = $item.find('.urun-badge-selector');
+
         if ($(this).is(':checked')) {
-            $(this).closest('.urun-item').addClass('selected');
+            $item.addClass('selected');
+            $badgeSelector.slideDown(200);
         } else {
-            $(this).closest('.urun-item').removeClass('selected');
+            $item.removeClass('selected');
+            $badgeSelector.slideUp(200);
         }
     });
 
     // ====================================
     // SIKLIK SEÇİMİ
     // ====================================
-    
+
     $('.siklik-item').click(function() {
         $('.siklik-item').removeClass('active');
+        $(this).addClass('active');
+    });
+
+    // ====================================
+    // CARD DESIGN SEÇİMİ
+    // ====================================
+
+    $('.card-design-option').click(function() {
+        $('.card-design-option').removeClass('active');
         $(this).addClass('active');
     });
 
@@ -257,9 +344,20 @@ jQuery(document).ready(function($) {
     document.head.appendChild(style);
 
     // ====================================
+    // LANGUAGE SWITCHER
+    // ====================================
+
+    $('#plugin_language_selector').change(function() {
+        var selectedLang = $(this).val();
+        $('#plugin_language_hidden').val(selectedLang);
+        // Auto-save the form to apply language change
+        $('#kampanya-modal-form').submit();
+    });
+
+    // ====================================
     // CONSOLE LOG
     // ====================================
-    
+
     console.log('Kampanya Modal Admin Panel yüklendi ✓');
     console.log('Keyboard shortcuts:');
     console.log('  Ctrl/Cmd + S: Kaydet');

@@ -40,11 +40,26 @@ jQuery(document).ready(function($) {
     $('#kampanya-modal').fadeIn(500);
     console.log('Modal gösteriliyor...');
 
-    // Otomatik kapanma
+    // Otomatik kapanma ve countdown
     var autoCloseTimer;
+    var countdownInterval;
+    var remainingSeconds = modalSure / 1000;
+
     if (modalSure > 0) {
+        // Countdown güncelleme
+        countdownInterval = setInterval(function() {
+            remainingSeconds--;
+            $('#countdown-seconds').text(remainingSeconds);
+
+            if (remainingSeconds <= 0) {
+                clearInterval(countdownInterval);
+            }
+        }, 1000);
+
+        // Otomatik kapanma
         autoCloseTimer = setTimeout(function() {
             console.log('Modal otomatik kapatılıyor...');
+            clearInterval(countdownInterval);
             kapat(false);
         }, modalSure);
     }
@@ -53,10 +68,12 @@ jQuery(document).ready(function($) {
     $('#bir-daha-gosterme-checkbox').change(function() {
         birDahaGostermeChecked = $(this).is(':checked');
         console.log('Bir daha gösterme:', birDahaGostermeChecked);
-        
+
         // Checkbox işaretlendiğinde otomatik kapanma timer'ını iptal et
         if (birDahaGostermeChecked && autoCloseTimer) {
             clearTimeout(autoCloseTimer);
+            clearInterval(countdownInterval);
+            $('#modal-countdown').fadeOut(300);
             console.log('Otomatik kapanma timer iptal edildi');
         }
     });
@@ -64,6 +81,7 @@ jQuery(document).ready(function($) {
     // Kapatma butonuna tıklama
     $('.modal-close').click(function() {
         if (autoCloseTimer) clearTimeout(autoCloseTimer);
+        if (countdownInterval) clearInterval(countdownInterval);
         kapat(birDahaGostermeChecked);
     });
 
@@ -71,6 +89,7 @@ jQuery(document).ready(function($) {
     $('.modal-overlay').click(function(e) {
         if (e.target === this) {
             if (autoCloseTimer) clearTimeout(autoCloseTimer);
+            if (countdownInterval) clearInterval(countdownInterval);
             kapat(birDahaGostermeChecked);
         }
     });
@@ -79,6 +98,7 @@ jQuery(document).ready(function($) {
     $(document).keyup(function(e) {
         if (e.key === "Escape" && $('#kampanya-modal').is(':visible')) {
             if (autoCloseTimer) clearTimeout(autoCloseTimer);
+            if (countdownInterval) clearInterval(countdownInterval);
             kapat(birDahaGostermeChecked);
         }
     });

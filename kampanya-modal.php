@@ -13,6 +13,26 @@ if (!defined('ABSPATH')) {
 define('KAMPANYA_MODAL_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('KAMPANYA_MODAL_PLUGIN_URL', plugin_dir_url(__FILE__));
 
+// Simple translation function
+function km_translate($key) {
+    $lang = get_option('kampanya_plugin_language', 'en');
+    $translations = array(
+        'en' => array(
+            'dont_show_again' => "Don't show again",
+            'details_btn' => 'View Details',
+            'close' => 'Close',
+            'auto_close_in' => 'Auto-close in',
+        ),
+        'tr' => array(
+            'dont_show_again' => 'Bir daha gösterme',
+            'details_btn' => 'Detayları Gör',
+            'close' => 'Kapat',
+            'auto_close_in' => 'Otomatik kapanma',
+        )
+    );
+    return isset($translations[$lang][$key]) ? $translations[$lang][$key] : $key;
+}
+
 include_once KAMPANYA_MODAL_PLUGIN_DIR . 'admin-page.php';
 
 add_action('wp_footer', 'kampanya_modal_html');
@@ -61,6 +81,9 @@ function kampanya_modal_html() {
     // Rozet ayarları
     $rozet_metni = get_option('kampanya_rozet_metni', 'ÜCRETSİZ MONTAJ');
     $rozet_aktif = get_option('kampanya_rozet_aktif', 1);
+    $badge_designs = get_option('kampanya_badge_designs', array());
+    $product_badges = get_option('kampanya_product_badges', array());
+    $card_design = get_option('kampanya_card_design', 'classic');
 
     if (empty($kampanya_urunler) || empty($kampanya_mesaj)) {
         return;
@@ -135,15 +158,22 @@ function kampanya_modal_html() {
             $urun_aciklama = wp_trim_words($urun->get_description(), 10, '...');
         }
         
-        // Rozet HTML'i (Admin ayarlarından)
+        // Rozet HTML'i (Per-product badge)
         $rozet_html = '';
-        if ($rozet_aktif && !empty($rozet_metni)) {
-            $rozet_html = '<div class="ucretsiz-rozet">' . esc_html($rozet_metni) . '</div>';
+        if (isset($product_badges[$urun_id]) && !empty($product_badges[$urun_id])) {
+            $badge_index = $product_badges[$urun_id];
+            if (isset($badge_designs[$badge_index])) {
+                $badge = $badge_designs[$badge_index];
+                $badge_text = esc_html($badge['text']);
+                $badge_style = esc_attr($badge['style']);
+                $rozet_html = '<div class="ucretsiz-rozet badge-style-' . $badge_style . '">' . $badge_text . '</div>';
+            }
         }
         
         // Ürün kartını oluştur
+        $card_class = 'urun-card card-design-' . esc_attr($card_design);
         $urun_kartlari .= '
-            <div class="urun-card">
+            <div class="' . $card_class . '">
                 ' . $rozet_html . '
                 <a href="' . esc_url($link) . '" class="urun-resim-link">
                     <img src="' . esc_url($resim_url) . '" alt="' . esc_attr($urun->get_name()) . '">
@@ -152,7 +182,7 @@ function kampanya_modal_html() {
                     ' . $fiyat_html . '
                     <h4><a href="' . esc_url($link) . '">' . esc_html($urun->get_name()) . '</a></h4>
                     <p class="urun-aciklama">' . wp_kses_post($urun_aciklama) . '</p>
-                    <a href="' . esc_url($link) . '" class="urun-detay-btn">Detayları Gör</a>
+                    <a href="' . esc_url($link) . '" class="urun-detay-btn">' . km_translate('details_btn') . '</a>
                 </div>
             </div>
         ';
@@ -160,10 +190,20 @@ function kampanya_modal_html() {
 
     $pozisyon_class = 'modal-' . esc_attr($modal_pozisyon);
 
+    $modal_sure_seconds = get_option('kampanya_modal_sure', 0);
+    $countdown_html = '';
+    if ($modal_sure_seconds > 0) {
+        $countdown_html = '<div class="modal-countdown" id="modal-countdown">
+                              <span class="countdown-icon">⏱</span>
+                              <span class="countdown-text">' . km_translate('auto_close_in') . ' <span id="countdown-seconds">' . $modal_sure_seconds . '</span>s</span>
+                           </div>';
+    }
+
     echo '<div id="kampanya-modal" class="modal-overlay ' . $pozisyon_class . '" style="display:none;">
             <div class="modal-background" style="background-image: url(\'' . esc_url($arkaplan_url) . '\');"></div>
             <div class="modal-content">
-                <button class="modal-close" aria-label="Kapat">&times;</button>
+                <button class="modal-close" aria-label="' . esc_attr(km_translate('close')) . '">&times;</button>
+                ' . $countdown_html . '
                 <div class="modal-header">
                     ' . wp_kses_post($kampanya_mesaj) . '
                 </div>
@@ -173,7 +213,7 @@ function kampanya_modal_html() {
                 <div class="modal-footer">
                     <label class="bir-daha-gosterme">
                         <input type="checkbox" id="bir-daha-gosterme-checkbox">
-                        Bir daha gösterme
+                        ' . km_translate('dont_show_again') . '
                     </label>
                 </div>
             </div>

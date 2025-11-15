@@ -105,6 +105,51 @@
     transform: rotate(90deg) scale(1.1);
 }
 
+.modal-countdown {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    animation: pulse 2s infinite;
+}
+
+.countdown-icon {
+    font-size: 18px;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+}
+
+.countdown-text {
+    letter-spacing: 0.5px;
+}
+
+#countdown-seconds {
+    color: #FFD700;
+    font-weight: 800;
+    font-size: 16px;
+}
+
 .modal-header {
     margin-bottom: 30px;
     text-align: center;
@@ -207,6 +252,43 @@
     letter-spacing: 0.5px;
     border: 2px solid white;
     font-family: 'Poppins', sans-serif;
+}
+
+/* Badge Style Variants */
+.ucretsiz-rozet.badge-style-pink {
+    background: linear-gradient(135deg, #E91E63 0%, #F06292 100%);
+    box-shadow: 0 4px 12px rgba(233, 30, 99, 0.5);
+}
+
+.ucretsiz-rozet.badge-style-blue {
+    background: linear-gradient(135deg, #2196F3 0%, #64B5F6 100%);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.5);
+}
+
+.ucretsiz-rozet.badge-style-red {
+    background: linear-gradient(135deg, #F44336 0%, #EF5350 100%);
+    box-shadow: 0 4px 12px rgba(244, 67, 54, 0.5);
+}
+
+.ucretsiz-rozet.badge-style-green {
+    background: linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.5);
+}
+
+.ucretsiz-rozet.badge-style-purple {
+    background: linear-gradient(135deg, #9C27B0 0%, #BA68C8 100%);
+    box-shadow: 0 4px 12px rgba(156, 39, 176, 0.5);
+}
+
+.ucretsiz-rozet.badge-style-gold {
+    background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.5);
+    color: #000;
+}
+
+.ucretsiz-rozet.badge-style-orange {
+    background: linear-gradient(135deg, #FF9800 0%, #FFB74D 100%);
+    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.5);
 }
 
 /* Ürün Resim Konteyneri */
@@ -568,4 +650,230 @@
 @keyframes spin {
     0% { transform: translate(-50%, -50%) rotate(0deg); }
     100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ====================================
+   CARD DESIGN VARIANTS
+   ==================================== */
+
+/* MODERN MINIMAL CARD DESIGN */
+.card-design-modern {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-design-modern:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+.card-design-modern .urun-resim-link {
+    background: #f8f9fa;
+}
+
+.card-design-modern .fiyat-kutu {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #f5576c;
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.2);
+}
+
+.card-design-modern .indirimli-fiyat,
+.card-design-modern .normal-fiyat {
+    color: #f5576c;
+}
+
+.card-design-modern .urun-detay-btn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.card-design-modern .urun-detay-btn:hover {
+    background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+}
+
+/* BOLD & COLORFUL CARD DESIGN */
+.card-design-bold {
+    background: linear-gradient(135deg, #fee140 0%, #fa709a 50%, #fee140 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 5s ease infinite;
+    border: 3px solid rgba(255, 255, 255, 0.8);
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card-design-bold:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(250, 112, 154, 0.6);
+}
+
+.card-design-bold .urun-resim-link {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.card-design-bold .fiyat-kutu {
+    background: #fff;
+    border: 3px solid #fa709a;
+    box-shadow: 0 8px 25px rgba(250, 112, 154, 0.4);
+    animation: bounce 2s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.card-design-bold .indirimli-fiyat,
+.card-design-bold .normal-fiyat {
+    color: #fa709a;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-design-bold .urun-bilgi h4 {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px;
+    border-radius: 8px;
+    color: #fa709a;
+}
+
+.card-design-bold .urun-detay-btn {
+    background: #fff;
+    color: #fa709a;
+    border: 2px solid #fa709a;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-design-bold .urun-detay-btn:hover {
+    background: #fa709a;
+    color: #fff;
+}
+
+/* ELEGANT GLASS CARD DESIGN */
+.card-design-elegant {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.card-design-elegant:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+
+.card-design-elegant .urun-resim-link {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.card-design-elegant .fiyat-kutu {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.card-design-elegant .indirimli-fiyat,
+.card-design-elegant .normal-fiyat {
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.card-design-elegant .urun-bilgi h4 {
+    color: #fff;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.card-design-elegant .urun-aciklama {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.card-design-elegant .urun-detay-btn {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.card-design-elegant .urun-detay-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* E-COMMERCE PRO CARD DESIGN */
+.card-design-ecommerce {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-design-ecommerce:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    border-color: #4facfe;
+}
+
+.card-design-ecommerce .urun-resim-link {
+    background: #f5f5f5;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.card-design-ecommerce .fiyat-kutu {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+}
+
+.card-design-ecommerce .indirimli-fiyat,
+.card-design-ecommerce .normal-fiyat {
+    color: #fff;
+}
+
+.card-design-ecommerce .urun-bilgi h4 {
+    color: #333;
+    text-shadow: none;
+}
+
+.card-design-ecommerce .urun-bilgi h4 a {
+    color: #333;
+}
+
+.card-design-ecommerce .urun-bilgi h4 a:hover {
+    color: #4facfe;
+}
+
+.card-design-ecommerce .urun-aciklama {
+    color: #666;
+    text-shadow: none;
+}
+
+.card-design-ecommerce .urun-detay-btn {
+    background: #fff;
+    color: #4facfe;
+    border: 2px solid #4facfe;
+    font-weight: 700;
+}
+
+.card-design-ecommerce .urun-detay-btn:hover {
+    background: #4facfe;
+    color: #fff;
+}
+
+.card-design-ecommerce .urun-detay-btn::before {
+    content: '🛒 ';
+}
+
+.card-design-ecommerce .indirim-rozet {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
 }

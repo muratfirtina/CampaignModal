@@ -46,6 +46,23 @@ function kampanya_modal_ayarlar() {
         $modal_pozisyon = isset($_POST['modal_pozisyon']) ? sanitize_text_field($_POST['modal_pozisyon']) : 'center';
         $rozet_metni = isset($_POST['rozet_metni']) ? sanitize_text_field($_POST['rozet_metni']) : 'ÜCRETSİZ MONTAJ';
         $rozet_aktif = isset($_POST['rozet_aktif']) ? 1 : 0;
+        $card_design = isset($_POST['card_design']) ? sanitize_text_field($_POST['card_design']) : 'classic';
+        $plugin_language = isset($_POST['plugin_language']) ? sanitize_text_field($_POST['plugin_language']) : 'en';
+
+        // Badge designs
+        $badge_designs = isset($_POST['badge_designs']) ? $_POST['badge_designs'] : array();
+        $sanitized_badges = array();
+        foreach ($badge_designs as $badge) {
+            if (!empty($badge['text'])) {
+                $sanitized_badges[] = array(
+                    'text' => sanitize_text_field($badge['text']),
+                    'style' => sanitize_text_field($badge['style'])
+                );
+            }
+        }
+
+        // Product badge assignments
+        $product_badges = isset($_POST['product_badges']) ? array_map('sanitize_text_field', $_POST['product_badges']) : array();
 
         // Hepsini tek seferde kaydet
         update_option('kampanya_urunler', $urunler);
@@ -59,6 +76,10 @@ function kampanya_modal_ayarlar() {
         update_option('kampanya_modal_pozisyon', $modal_pozisyon);
         update_option('kampanya_rozet_metni', $rozet_metni);
         update_option('kampanya_rozet_aktif', $rozet_aktif);
+        update_option('kampanya_badge_designs', $sanitized_badges);
+        update_option('kampanya_product_badges', $product_badges);
+        update_option('kampanya_card_design', $card_design);
+        update_option('kampanya_plugin_language', $plugin_language);
 
         $success_message = '<div class="notice notice-success is-dismissible"><p><strong>✓ Ayarlar başarıyla kaydedildi!</strong> (Tarih: ' . current_time('H:i:s') . ')</p></div>';
     }
@@ -75,6 +96,26 @@ function kampanya_modal_ayarlar() {
     $modal_pozisyon = get_option('kampanya_modal_pozisyon', 'center');
     $rozet_metni = get_option('kampanya_rozet_metni', 'ÜCRETSİZ MONTAJ');
     $rozet_aktif = get_option('kampanya_rozet_aktif', 1);
+    $badge_designs = get_option('kampanya_badge_designs', array());
+    $product_badges = get_option('kampanya_product_badges', array());
+    $card_design = get_option('kampanya_card_design', 'classic');
+    $plugin_language = get_option('kampanya_plugin_language', 'en');
+
+    // Simple translation function
+    function km_translate($key) {
+        $lang = get_option('kampanya_plugin_language', 'en');
+        $translations = array(
+            'en' => array(
+                'dont_show_again' => "Don't show again",
+                'details_btn' => 'View Details',
+            ),
+            'tr' => array(
+                'dont_show_again' => 'Bir daha gösterme',
+                'details_btn' => 'Detayları Gör',
+            )
+        );
+        return isset($translations[$lang][$key]) ? $translations[$lang][$key] : $key;
+    }
 
     $urunler = wc_get_products(array('limit' => -1));
     $sayfalar = get_pages();
@@ -111,12 +152,24 @@ function kampanya_modal_ayarlar() {
     echo $success_message;
     ?>
     <div class="wrap kampanya-modal-admin">
-        <h1>🎯 Kampanya Modal Ayarları</h1>
-        <p class="description">Profesyonel kampanya modalı oluşturun ve özelleştirin.</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div>
+                <h1 style="margin: 0;">🎯 Campaign Modal Settings</h1>
+                <p class="description">Create and customize professional campaign modals</p>
+            </div>
+            <div class="language-switcher">
+                <label for="plugin_language_selector" style="font-weight: 600; margin-right: 10px;">🌐 Language:</label>
+                <select id="plugin_language_selector" name="temp_language" style="padding: 8px 12px; font-size: 14px; border-radius: 4px;">
+                    <option value="en" <?php selected($plugin_language, 'en'); ?>>English</option>
+                    <option value="tr" <?php selected($plugin_language, 'tr'); ?>>Türkçe</option>
+                </select>
+            </div>
+        </div>
 
         <form method="post" action="<?php echo admin_url('admin.php?page=kampanya-modal'); ?>" id="kampanya-modal-form">
             <input type="hidden" name="kampanya_modal_nonce" value="<?php echo wp_create_nonce('kampanya_modal_save'); ?>" />
             <input type="hidden" name="kampanya_modal_submit" value="1" />
+            <input type="hidden" name="plugin_language" id="plugin_language_hidden" value="<?php echo esc_attr($plugin_language); ?>" />
 
             <div class="kampanya-tabs">
                 <button type="button" class="tab-button active" data-tab="genel">📋 Genel Ayarlar</button>
@@ -162,30 +215,51 @@ function kampanya_modal_ayarlar() {
                     </div>
                 </div>
 
-                <!-- YENİ: ROZET AYARLARI -->
+                <!-- YENİ: ROZET TASARIMLARI -->
                 <div class="kampanya-card">
-                    <h2>🏷️ Ürün Rozeti Ayarları</h2>
-                    <p class="description">Ürün kartlarının üstünde gösterilecek rozet (örn: "ÜCRETSİZ MONTAJ", "YENİ", "STOKTA VAR")</p>
-                    
-                    <table class="form-table">
-                        <tr>
-                            <th scope="row">Rozet Aktif</th>
-                            <td>
-                                <label class="toggle-switch">
-                                    <input type="checkbox" name="rozet_aktif" value="1" <?php checked($rozet_aktif); ?>>
-                                    <span class="toggle-slider"></span>
-                                    <span class="toggle-label">Tüm ürünlerde rozet göster</span>
-                                </label>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Rozet Metni</th>
-                            <td>
-                                <input type="text" name="rozet_metni" value="<?php echo esc_attr($rozet_metni); ?>" class="regular-text" placeholder="ÜCRETSİZ MONTAJ">
-                                <p class="description">Örnek: "ÜCRETSİZ MONTAJ", "YENİ ÜRÜN", "STOKTA VAR", "HIZLI TESLİMAT"</p>
-                            </td>
-                        </tr>
-                    </table>
+                    <h2>🏷️ Rozet Tasarımları</h2>
+                    <p class="description">Farklı rozet tasarımları oluşturun. Her ürüne farklı bir rozet atayabilirsiniz.</p>
+
+                    <div id="badge-designs-container">
+                        <?php
+                        if (empty($badge_designs)) {
+                            $badge_designs = array(
+                                array('text' => 'FREE SHIPPING', 'style' => 'pink'),
+                                array('text' => 'NEW', 'style' => 'blue'),
+                                array('text' => 'SALE', 'style' => 'red')
+                            );
+                        }
+                        foreach ($badge_designs as $index => $badge):
+                        ?>
+                        <div class="badge-design-item" data-index="<?php echo $index; ?>">
+                            <div class="badge-preview badge-style-<?php echo esc_attr($badge['style']); ?>">
+                                <?php echo esc_html($badge['text']); ?>
+                            </div>
+                            <div class="badge-controls">
+                                <input type="text"
+                                       name="badge_designs[<?php echo $index; ?>][text]"
+                                       value="<?php echo esc_attr($badge['text']); ?>"
+                                       placeholder="Badge text"
+                                       class="badge-text-input">
+                                <select name="badge_designs[<?php echo $index; ?>][style]" class="badge-style-select">
+                                    <option value="pink" <?php selected($badge['style'], 'pink'); ?>>Pink Gradient</option>
+                                    <option value="blue" <?php selected($badge['style'], 'blue'); ?>>Blue Gradient</option>
+                                    <option value="red" <?php selected($badge['style'], 'red'); ?>>Red Gradient</option>
+                                    <option value="green" <?php selected($badge['style'], 'green'); ?>>Green Gradient</option>
+                                    <option value="purple" <?php selected($badge['style'], 'purple'); ?>>Purple Gradient</option>
+                                    <option value="gold" <?php selected($badge['style'], 'gold'); ?>>Gold Gradient</option>
+                                    <option value="orange" <?php selected($badge['style'], 'orange'); ?>>Orange Gradient</option>
+                                </select>
+                                <button type="button" class="button remove-badge">
+                                    <span class="dashicons dashicons-trash"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <?php endforeach; ?>
+                    </div>
+                    <button type="button" class="button button-secondary" id="add-badge-design">
+                        <span class="dashicons dashicons-plus-alt"></span> Add New Badge Design
+                    </button>
                 </div>
             </div>
 
@@ -272,22 +346,95 @@ function kampanya_modal_ayarlar() {
                         </label>
                     </div>
                 </div>
+
+                <div class="kampanya-card">
+                    <h2>🎴 Product Card Design</h2>
+                    <p class="description">Choose a professional design style for your product cards</p>
+
+                    <div class="card-design-selector">
+                        <label class="card-design-option <?php echo $card_design === 'classic' ? 'active' : ''; ?>">
+                            <input type="radio" name="card_design" value="classic" <?php checked($card_design, 'classic'); ?>>
+                            <div class="card-design-preview">
+                                <div class="preview-badge">Classic</div>
+                                <div class="preview-image"></div>
+                                <div class="preview-price">$99</div>
+                                <div class="preview-title">Product Name</div>
+                                <div class="preview-button">Details</div>
+                            </div>
+                            <strong>Classic Gold</strong>
+                            <small>Professional with gold price box and clean layout</small>
+                        </label>
+
+                        <label class="card-design-option <?php echo $card_design === 'modern' ? 'active' : ''; ?>">
+                            <input type="radio" name="card_design" value="modern" <?php checked($card_design, 'modern'); ?>>
+                            <div class="card-design-preview modern-preview">
+                                <div class="preview-badge">Modern</div>
+                                <div class="preview-image"></div>
+                                <div class="preview-price">$99</div>
+                                <div class="preview-title">Product Name</div>
+                                <div class="preview-button">Details</div>
+                            </div>
+                            <strong>Modern Minimal</strong>
+                            <small>Clean and minimal with subtle shadows</small>
+                        </label>
+
+                        <label class="card-design-option <?php echo $card_design === 'bold' ? 'active' : ''; ?>">
+                            <input type="radio" name="card_design" value="bold" <?php checked($card_design, 'bold'); ?>>
+                            <div class="card-design-preview bold-preview">
+                                <div class="preview-badge">Bold</div>
+                                <div class="preview-image"></div>
+                                <div class="preview-price">$99</div>
+                                <div class="preview-title">Product Name</div>
+                                <div class="preview-button">Details</div>
+                            </div>
+                            <strong>Bold & Colorful</strong>
+                            <small>Vibrant design with eye-catching elements</small>
+                        </label>
+
+                        <label class="card-design-option <?php echo $card_design === 'elegant' ? 'active' : ''; ?>">
+                            <input type="radio" name="card_design" value="elegant" <?php checked($card_design, 'elegant'); ?>>
+                            <div class="card-design-preview elegant-preview">
+                                <div class="preview-badge">Elegant</div>
+                                <div class="preview-image"></div>
+                                <div class="preview-price">$99</div>
+                                <div class="preview-title">Product Name</div>
+                                <div class="preview-button">Details</div>
+                            </div>
+                            <strong>Elegant Glass</strong>
+                            <small>Sophisticated with glassmorphism effects</small>
+                        </label>
+
+                        <label class="card-design-option <?php echo $card_design === 'ecommerce' ? 'active' : ''; ?>">
+                            <input type="radio" name="card_design" value="ecommerce" <?php checked($card_design, 'ecommerce'); ?>>
+                            <div class="card-design-preview ecommerce-preview">
+                                <div class="preview-badge">Pro</div>
+                                <div class="preview-image"></div>
+                                <div class="preview-price">$99</div>
+                                <div class="preview-title">Product Name</div>
+                                <div class="preview-button">Add to Cart</div>
+                            </div>
+                            <strong>E-commerce Pro</strong>
+                            <small>Professional e-commerce style with action buttons</small>
+                        </label>
+                    </div>
+                </div>
             </div>
 
             <!-- ÜRÜN SEÇİMİ -->
             <div class="tab-content" id="urunler">
                 <div class="kampanya-card">
                     <h2>🛍️ Kampanya Ürünleri</h2>
-                    <p class="description">Kampanyada gösterilecek ürünleri seçin</p>
-                    
+                    <p class="description">Kampanyada gösterilecek ürünleri seçin ve her birine farklı rozet atayın</p>
+
                     <div class="urun-secici">
-                        <?php foreach ($urunler as $urun): 
+                        <?php foreach ($urunler as $urun):
                             $resim_id = $urun->get_image_id();
                             $resim_url = wp_get_attachment_image_url($resim_id, 'thumbnail');
                             $secili = in_array($urun->get_id(), $secili_urunler);
+                            $assigned_badge = isset($product_badges[$urun->get_id()]) ? $product_badges[$urun->get_id()] : '';
                             ?>
-                            <label class="urun-item <?php echo $secili ? 'selected' : ''; ?>">
-                                <input type="checkbox" name="urunler[]" value="<?php echo $urun->get_id(); ?>" <?php checked($secili); ?>>
+                            <div class="urun-item <?php echo $secili ? 'selected' : ''; ?>" data-product-id="<?php echo $urun->get_id(); ?>">
+                                <input type="checkbox" name="urunler[]" value="<?php echo $urun->get_id(); ?>" <?php checked($secili); ?> class="urun-checkbox">
                                 <div class="urun-card-admin">
                                     <?php if ($resim_url): ?>
                                         <img src="<?php echo esc_url($resim_url); ?>" alt="<?php echo esc_attr($urun->get_name()); ?>">
@@ -302,7 +449,18 @@ function kampanya_modal_ayarlar() {
                                     </div>
                                     <span class="urun-check">✓</span>
                                 </div>
-                            </label>
+                                <div class="urun-badge-selector" style="<?php echo $secili ? '' : 'display:none;'; ?>">
+                                    <label>Select Badge:</label>
+                                    <select name="product_badges[<?php echo $urun->get_id(); ?>]" class="product-badge-select">
+                                        <option value="">No Badge</option>
+                                        <?php foreach ($badge_designs as $index => $badge): ?>
+                                            <option value="<?php echo $index; ?>" <?php selected($assigned_badge, (string)$index); ?>>
+                                                <?php echo esc_html($badge['text']) . ' (' . ucfirst($badge['style']) . ')'; ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
                         <?php endforeach; ?>
                     </div>
                 </div>
