@@ -101,22 +101,6 @@ function kampanya_modal_ayarlar() {
     $card_design = get_option('kampanya_card_design', 'classic');
     $plugin_language = get_option('kampanya_plugin_language', 'en');
 
-    // Simple translation function
-    function km_translate($key) {
-        $lang = get_option('kampanya_plugin_language', 'en');
-        $translations = array(
-            'en' => array(
-                'dont_show_again' => "Don't show again",
-                'details_btn' => 'View Details',
-            ),
-            'tr' => array(
-                'dont_show_again' => 'Bir daha gösterme',
-                'details_btn' => 'Detayları Gör',
-            )
-        );
-        return isset($translations[$lang][$key]) ? $translations[$lang][$key] : $key;
-    }
-
     $urunler = wc_get_products(array('limit' => -1));
     $sayfalar = get_pages();
 
